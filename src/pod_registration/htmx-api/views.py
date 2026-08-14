@@ -1,4 +1,5 @@
-from django.shortcuts import render, get_object_or_404, HttpResponse
+from django.http import HttpResponse
+from django.shortcuts import render, get_object_or_404
 
 from pod_registration.forms import OpenIDproviderForm, SolidPodForm
 from pod_registration.models import SolidPod, OpenIDprovider, StateSession

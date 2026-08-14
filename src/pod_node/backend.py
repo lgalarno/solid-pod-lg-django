@@ -1,5 +1,5 @@
 from django.contrib import messages
-from django.shortcuts import reverse
+from django.urls import reverse
 
 from hurry.filesize import size
 

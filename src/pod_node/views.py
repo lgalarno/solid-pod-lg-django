@@ -1,7 +1,8 @@
 from django.conf import settings
 from django.contrib import messages
-from django.http import Http404, JsonResponse
-from django.shortcuts import render, HttpResponse, redirect, HttpResponseRedirect, reverse
+from django.http import Http404, JsonResponse, HttpResponse, HttpResponseRedirect
+from django.shortcuts import render, redirect
+from django.urls import reverse
 from django.utils.http import urlencode
 
 from pathlib import Path
