@@ -93,7 +93,6 @@ def connect_oidc(request):
 def connect_oidc_session(request):
     context = {}
     if request.method == 'POST':
-        print('connect_oidc_session')
         issuer_url = request.POST.get('issuer_url').strip()
         context['issuer_url'] = issuer_url
         if issuer_url[-1] != '/':
@@ -172,8 +171,8 @@ def oauth_callback(request):
             web_id = get_web_id(at)
             state_session['access_token'] = at
             state_session['web_id'] = web_id
-            expires_at = datetime.utcnow() + timedelta(seconds=resp_json.get('expires_in'))
-            state_session['expires_at'] = timezone.make_aware(expires_at, pytz.UTC, True).timestamp()
+            expires_at = datetime.now() + timedelta(seconds=resp_json.get('expires_in'))
+            state_session['expires_at'] = timezone.make_aware(expires_at, timezone=pytz.UTC).timestamp()
             state_session['token_type'] = resp_json.get('token_type')
             state_session['refresh_token'] = resp_json.get('refresh_token')
             state_session['DPoP_key'] = keypair.export()
@@ -284,8 +283,8 @@ def session_refresh_token(request):
         web_id = get_web_id(at)
         state_session['access_token'] = at
         state_session['web_id'] = web_id
-        expires_at = datetime.utcnow() + timedelta(seconds=resp_json.get('expires_in'))
-        state_session['expires_at'] = timezone.make_aware(expires_at, pytz.UTC, True).timestamp()
+        expires_at = datetime.now() + timedelta(seconds=resp_json.get('expires_in'))
+        state_session['expires_at'] = timezone.make_aware(expires_at, timezone=pytz.UTC).timestamp()
         state_session['token_type'] = resp_json.get('token_type')
         state_session['refresh_token'] = resp_json.get('refresh_token')
         state_session['DPoP_key'] = keypair.export()
@@ -318,8 +317,8 @@ def _update_state_session(response, state_session, keypair) -> str:
         state_session.id_token = resp.get('id_token')
         state_session.DPoP_key = keypair.export()
         state_session.webid = web_id
-        expires_at = datetime.utcnow() + timedelta(seconds=resp.get('expires_in'))
-        state_session.expires_at = timezone.make_aware(expires_at, pytz.UTC, True)
+        expires_at = datetime.now() + timedelta(seconds=resp.get('expires_in'))
+        state_session.expires_at = timezone.make_aware(expires_at, timezone=pytz.UTC)
         state_session.token_type = resp.get('token_type')
         state_session.refresh_token = resp.get('refresh_token')
         state_session.save()
