@@ -32,7 +32,7 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     #path("", TemplateView.as_view(template_name='index.html'), name="home"),
     path("robots.txt", TemplateView.as_view(template_name="robots.txt", content_type="text/plain"),),
-    path("google073cde33dc21f776", TemplateView.as_view(template_name="google073cde33dc21f776.html"),),
+    path("google073cde33dc21f776.html", TemplateView.as_view(template_name="google073cde33dc21f776.html"),),
     path('', views.home, name="home"),
     # TODO about page
     path('about/', TemplateView.as_view(template_name="about.html"), name="about"),
